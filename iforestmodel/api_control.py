@@ -34,6 +34,18 @@ def update_threshold(val: float):
 def get_alerts():
     return state.last_alerts[-10:] # Solo las últimas 10
 
+@app.get("/api/alerts")
+def get_api_alerts():
+    """Alias compatible con el dashboard React."""
+    alerts = []
+    for alerta in state.last_alerts[-50:]:
+        alerts.append({
+            **alerta,
+            "origen": alerta.get("src_ip"),
+            "destino": alerta.get("dst_ip")
+        })
+    return list(reversed(alerts))
+
 @app.post("/config/whitelist")
 def add_to_whitelist(ip: str):
     if ip not in state.whitelist:

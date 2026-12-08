@@ -1,7 +1,7 @@
 import os
 import time
 
-PIPE_PATH = "./ids_pipe"
+PIPE_PATH = "../ids_pipe"
 
 # Datos de prueba: normal, ataque de flood (muchos bytes/pps) y scan (pocos paquetes)
 # Formato: src_ip, dst_ip, src_p, dst_p, proto, ..., duration, pps, bps, bpp

@@ -109,7 +109,7 @@ int main()
     flow_table_t table;
     flow_table_init(&table);
 
-    // Ruta relativa para que le funcione a tu amigo
+
     const char *PIPE_REL_PATH = "../ids_pipe";
 
     handle_global = pcap_open_live("enp5s0", 65535, 1, 1000, errbuf);//NF
@@ -132,7 +132,7 @@ int main()
         }
     }
 
-    printf("🧪 Probando conexión con Python en %s...\n", PIPE_REL_PATH);
+    printf(" Probando conexión con Python en %s...\n", PIPE_REL_PATH);
 
     // 2. Intentar abrirlo. OJO: open en un pipe se bloquea hasta que Python lo abra para leer.
     // Por eso, primero corre el script de Python!
