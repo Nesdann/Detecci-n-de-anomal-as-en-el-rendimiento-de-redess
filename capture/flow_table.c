@@ -6,6 +6,7 @@
 #include "time_utils.h"
 #include "features.h"
 #include <unistd.h>
+#include <inttypes.h>
 
 uint32_t hash_flow_key(const flow_key_t *k)
 {
@@ -190,7 +191,7 @@ void flow_table_expire_all(flow_table_t *t)
             flow_node_t *n = *pp;
 
             extract_features(&n->flow);
-            printf("EXPIRA y extrae flow %llu packets %llu bytes\n",
+            printf("EXPIRA y extrae flow %" PRIu64 " packets %" PRIu64 " bytes\n",
                    n->flow.packets,
                    n->flow.bytes);
 

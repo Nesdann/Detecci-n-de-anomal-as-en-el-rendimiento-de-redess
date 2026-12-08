@@ -77,6 +77,23 @@ sudo ./sniffer
 
 Deberías ver mensajes como `Sentinel Sniffer activo en enp5s0...` y `Conexión inicial exitosa`. Para detenerla, presioná `Ctrl+C`.
 
+### Pruebas unitarias de C
+
+Las pruebas no requieren tráfico real ni permisos de administrador. Validan tiempos, actualización de flujos, normalización bidireccional, stress de tabla, expiraciones y extracción CSV:
+
+```bash
+cd capture
+make test
+```
+
+El resultado esperado termina con:
+
+```text
+capture: 8 tests passed
+```
+
+Las pruebas cubren diferencias de tiempo, cálculo de IAT, acumulación de bytes/paquetes, normalización de flujos, 5000 flujos simultáneos, timeout activo, timeout por inactividad y valores conocidos en el CSV de características. Una ampliación futura es integrar capturas `.pcap` conocidas y ejecutar `on_packet()` sobre paquetes controlados.
+
 > Nota: el sniffer escribe `train_normal.csv` en el directorio desde el que se ejecuta y usa el archivo FIFO `../ids_pipe` relativo a `capture/`.
 
 ## Levantar todo el sistema
